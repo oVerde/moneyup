@@ -1,0 +1,213 @@
+.application-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  width: 100%;
+  max-width: var(--container-maximum-width);
+  margin: 0 auto;
+  min-height: var(--header-height);
+  padding: 12px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.topbar__avatar {
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  background-color: var(--main);
+  color: var(--background-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.topbar__greeting {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.33;
+  color: var(--black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar__navigation {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.topbar__tab {
+  padding: 10px 14px;
+  border-radius: var(--radius-tab);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--black);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.topbar__tab:hover:not(.is-active) {
+  background-color: rgba(45, 55, 35, 0.08);
+}
+
+.topbar__tab.is-active {
+  background-color: var(--main);
+  color: var(--background-color);
+  font-weight: 900;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  position: relative;
+}
+
+.icon-pill {
+  position: relative;
+  height: 42px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  box-shadow: var(--shadow-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--black);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.icon-pill:hover {
+  transform: translateY(-1px);
+  background-color: #f4f9f5;
+}
+
+.icon-pill__dot {
+  position: absolute;
+  top: 8px;
+  left: 28px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--health);
+  border: 1.5px solid var(--white);
+}
+
+.notifications-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(340px, calc(100vw - 32px));
+  background-color: var(--white);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-panel);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notifications-popover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 900;
+  font-size: 1rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gray);
+}
+
+.notifications-popover__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.notifications-popover__item {
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  background-color: var(--background-color);
+  color: var(--black);
+}
+
+.notifications-popover__item--warning {
+  background-color: #fde9e9;
+  color: var(--red-text);
+}
+
+.main-content {
+  width: 100%;
+  max-width: var(--container-maximum-width);
+  margin: 0 auto;
+  padding: 16px 36px 40px;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    padding: 12px 20px;
+  }
+
+  .topbar__navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    padding: 4px 0;
+  }
+
+  .main-content {
+    padding: 12px 20px 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .topbar__avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 0.95rem;
+  }
+
+  .topbar__greeting {
+    font-size: 1.2rem;
+  }
+
+  .main-content {
+    padding: 10px 16px 28px;
+  }
+}

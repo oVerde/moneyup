@@ -1,0 +1,16 @@
+{
+  "name": "moneyup",
+  "version": "1.0.0",
+  "description": "MoneyUP! — Web Development 2026, MDM, University of Coimbra",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

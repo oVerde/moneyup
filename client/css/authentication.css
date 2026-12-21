@@ -1,0 +1,197 @@
+.authentication-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.doodle-wallpaper {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+.doodle-motif {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doodle-motif img {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+
+.authentication-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+  min-height: 660px;
+  background-color: var(--white);
+  border: 1px solid var(--gray);
+  border-radius: var(--radius-panel);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+}
+
+.authentication-card__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.authentication-card__logo {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--black);
+  letter-spacing: -0.02em;
+}
+
+.authentication-card__divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--black);
+  opacity: 0.85;
+}
+
+.authentication-card__body {
+  width: 100%;
+  max-width: 432px;
+  margin: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.authentication-card__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.0625rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--black);
+}
+
+.authentication-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+.authentication-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.authentication-input {
+  width: 100%;
+  padding: 10px 2px;
+  border: none;
+  border-bottom: 1px solid var(--black);
+  background: transparent;
+  font-size: 1rem;
+  color: var(--black);
+  transition: border-color var(--transition-fast);
+}
+
+.authentication-input::placeholder {
+  color: var(--gray-text);
+}
+
+.authentication-input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--main);
+}
+
+.authentication-error {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--health);
+  min-height: 1.2em;
+}
+
+.authentication-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-radius: var(--radius-tab);
+  background-color: var(--main-highlight);
+  color: var(--black);
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-button);
+  transition: transform var(--transition-fast), filter var(--transition-fast);
+}
+
+.authentication-submit:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+.authentication-submit__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  transform: rotate(90deg);
+}
+
+.authentication-switch {
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--black);
+}
+
+.authentication-switch__button {
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--black);
+}
+
+.authentication-switch__button:hover {
+  color: var(--main);
+}
+
+@media (max-width: 640px) {
+  .authentication-screen {
+    padding: 16px;
+  }
+
+  .authentication-card {
+    min-height: auto;
+    padding: 24px 20px 28px;
+    gap: 24px;
+  }
+
+  .authentication-card__body {
+    padding: 12px 0;
+    gap: 24px;
+  }
+}

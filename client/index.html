@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyUP! — Personal Finance &amp; Budget Planner</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/authentication.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/budgets.css">
+  <link rel="stylesheet" href="css/modals.css">
+</head>
+<body>
+  <section id="authentication-screen" class="authentication-screen" aria-label="Authentication">
+    <div id="authentication-doodle-wallpaper" class="doodle-wallpaper" aria-hidden="true"></div>
+
+    <div class="authentication-card">
+      <header class="authentication-card__brand">
+        <h1 class="authentication-card__logo">MoneyUP!</h1>
+        <div class="authentication-card__divider" aria-hidden="true"></div>
+      </header>
+
+      <div class="authentication-card__body">
+        <h2 id="authentication-title" class="authentication-card__title">Sign In</h2>
+
+        <form id="authentication-form" class="authentication-form" novalidate>
+          <div id="authentication-name-field" class="authentication-field" hidden>
+            <label for="authentication-name" class="screen-reader-only">Full Name</label>
+            <input
+              id="authentication-name"
+              name="name"
+              type="text"
+              class="authentication-input"
+              placeholder="Full Name*"
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="authentication-field">
+            <label for="authentication-email" class="screen-reader-only">Email</label>
+            <input
+              id="authentication-email"
+              name="email"
+              type="email"
+              class="authentication-input"
+              placeholder="Email*"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="authentication-field">
+            <label for="authentication-password" class="screen-reader-only">Password</label>
+            <input
+              id="authentication-password"
+              name="password"
+              type="password"
+              class="authentication-input"
+              placeholder="Password*"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <p id="authentication-error" class="authentication-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="authentication-submit">
+            <span id="authentication-submit-label">Continue</span>
+            <span class="authentication-submit__icon" aria-hidden="true">
+              <img src="assets/icons/arrow-bold.svg" alt="" width="13.9445" height="13.401">
+            </span>
+          </button>
+        </form>
+
+        <p class="authentication-switch">
+          <span id="authentication-switch-prefix">Don't have an account? </span>
+          <button id="authentication-toggle-mode" type="button" class="authentication-switch__button">Register</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div id="application-shell" class="application-shell" hidden>
+    <header class="topbar">
+      <div class="topbar__user">
+        <div id="user-avatar" class="topbar__avatar" aria-hidden="true">MU</div>
+        <p id="user-greeting" class="topbar__greeting">Hello</p>
+      </div>
+
+      <nav id="topbar-navigation" class="topbar__navigation" aria-label="Primary navigation">
+        <button type="button" class="topbar__tab is-active" data-route="overview" aria-current="page">
+          Overview
+        </button>
+        <button type="button" class="topbar__tab" data-route="budgets">
+          Budgets
+        </button>
+      </nav>
+
+      <div class="topbar__actions">
+        <button
+          id="notifications-button"
+          type="button"
+          class="icon-pill"
+          aria-label="Budget alerts"
+          aria-expanded="false"
+          aria-controls="notifications-popover"
+          hidden
+        >
+          <img src="assets/icons/bell.svg" alt="" width="19" height="21">
+          <span id="notifications-count">0</span>
+          <span id="notifications-dot" class="icon-pill__dot" aria-hidden="true"></span>
+        </button>
+
+        <button id="logout-button" type="button" class="icon-pill" aria-label="Sign out" title="Sign out">
+          <img src="assets/icons/logout.svg" alt="" width="23.2106" height="21">
+        </button>
+
+        <div id="notifications-popover" class="notifications-popover" role="region" aria-label="Budget Alerts" hidden>
+          <div class="notifications-popover__header">
+            <span>Budget Alerts</span>
+          </div>
+          <ul id="notifications-list" class="notifications-popover__list"></ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="overview-view" class="overview-layout" aria-label="Dashboard Overview">
+        <div class="summary-grid">
+          <article class="summary-card summary-card--highlight">
+            <p class="summary-card__label">Available Balance</p>
+            <div class="summary-card__body">
+              <p id="summary-balance-value" class="summary-card__value">0,00€</p>
+              <span id="summary-savings-tag" class="status-pill status-pill--neutral">In Savings Range</span>
+            </div>
+          </article>
+
+          <article class="summary-card">
+            <p class="summary-card__label">Income (Month)</p>
+            <div class="summary-card__body">
+              <p id="summary-income-value" class="summary-card__value">0,00€</p>
+              <button
+                id="edit-income-button"
+                type="button"
+                class="summary-edit-button"
+                aria-label="Edit monthly income"
+                title="Edit monthly income"
+              >
+                <img src="assets/icons/edit.svg" alt="" width="32.5718" height="32.7097">
+              </button>
+            </div>
+          </article>
+
+          <article class="summary-card">
+            <p class="summary-card__label">Expenses (This Month)</p>
+            <div class="summary-card__body">
+              <p id="summary-expenses-value" class="summary-card__value">0,00€</p>
+              <span id="summary-limit-tag" class="status-pill status-pill--danger">0% limit</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="overview-panels">
+          <article class="panel-card">
+            <header class="panel-card__header">
+              <div class="panel-card__header-row">
+                <h2 class="panel-card__title">Budgets</h2>
+                <button id="overview-more-budgets" type="button" class="panel-card__more">More +</button>
+              </div>
+              <div class="panel-card__divider" aria-hidden="true"></div>
+            </header>
+            <div id="overview-budgets-list" class="overview-budgets-list custom-scroll"></div>
+          </article>
+
+          <article class="panel-card">
+            <header class="panel-card__header">
+              <div class="panel-card__header-row">
+                <h2 class="panel-card__title">History</h2>
+                <button id="overview-more-history" type="button" class="panel-card__more">More +</button>
+              </div>
+              <div class="panel-card__divider" aria-hidden="true"></div>
+            </header>
+            <div id="overview-history-list" class="overview-history-list custom-scroll"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="budgets-view" class="budgets-layout" aria-label="Budgets and Transactions" hidden>
+        <div class="budget-cards-section">
+          <p class="budget-cards-hint">Drag cards or use ▲ ▼ to change budget priority. Click a limit to edit.</p>
+          <div id="budget-cards-list" class="budget-cards-column"></div>
+        </div>
+
+        <div class="budgets-main-column">
+          <section class="transactions-panel" aria-label="Transaction History">
+            <div class="transactions-table-header" aria-hidden="true">
+              <span>Title</span>
+              <span>Tag</span>
+              <span>Price</span>
+              <span>Date</span>
+              <span>Action</span>
+            </div>
+
+            <div id="budgets-transactions-list" class="transactions-table-body custom-scroll"></div>
+
+            <div class="transactions-panel__footer">
+              <button id="open-add-expense-button" type="button" class="add-expense-button">
+                Add Expense +
+              </button>
+            </div>
+          </section>
+
+          <div class="budgets-footer-actions">
+            <button id="auto-define-button" type="button" class="pill-button pill-button--dark">
+              Auto Define
+            </button>
+            <button id="open-reset-button" type="button" class="pill-button pill-button--danger-outline">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="modal-add-expense"
+      class="modal-dialog modal-dialog--expense"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-expense-heading"
+      hidden
+    >
+      <header class="modal-header">
+        <h2 id="add-expense-heading" class="modal-title">Add Expense</h2>
+      </header>
+
+      <form id="add-expense-form" class="modal-form">
+        <div>
+          <label for="expense-title" class="screen-reader-only">Title</label>
+          <input
+            id="expense-title"
+            name="title"
+            type="text"
+            class="modal-underline-input"
+            placeholder="Title"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="expense-category" class="screen-reader-only">Category</label>
+          <select id="expense-category" name="category" class="modal-underline-select" required></select>
+        </div>
+
+        <div>
+          <label for="expense-description" class="screen-reader-only">Description</label>
+          <input
+            id="expense-description"
+            name="description"
+            type="text"
+            class="modal-underline-input"
+            placeholder="Description"
+          >
+        </div>
+
+        <div class="modal-value-group">
+          <label for="expense-value" class="modal-value-label">Value</label>
+          <div class="value-stepper-row">
+            <div class="value-stepper">
+              <input
+                id="expense-value"
+                name="value"
+                type="number"
+                step="0.01"
+                class="value-stepper__input"
+                placeholder="00.00"
+                required
+              >
+              <span class="value-stepper__currency">€</span>
+              <div class="value-stepper__controls">
+                <button
+                  id="expense-step-up"
+                  type="button"
+                  class="value-stepper__button"
+                  aria-label="Increase value by 1 euro"
+                ></button>
+                <button
+                  id="expense-step-down"
+                  type="button"
+                  class="value-stepper__button"
+                  aria-label="Decrease value by 1 euro"
+                ></button>
+                <img
+                  src="assets/icons/stepper.svg"
+                  alt=""
+                  width="13.9994"
+                  height="25.9996"
+                  class="value-stepper__icon"
+                  aria-hidden="true"
+                >
+              </div>
+            </div>
+            <p class="modal-value-hint">Positive = expense · Negative (e.g. -25.00) = money received</p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="pill-button pill-button--primary">Confirm</button>
+          <button id="cancel-add-expense" type="button" class="pill-button pill-button--danger-outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      id="modal-edit-income"
+      class="modal-dialog modal-dialog--compact"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-income-heading"
+      hidden
+    >
+      <header class="modal-header">
+        <h2 id="edit-income-heading" class="modal-title">Edit Monthly Income</h2>
+        <div class="modal-divider" aria-hidden="true"></div>
+      </header>
+
+      <form id="edit-income-form" class="modal-form">
+        <div class="modal-value-group">
+          <label for="income-amount" class="modal-value-label">Monthly Income (€)</label>
+          <input
+            id="income-amount"
+            name="income"
+            type="number"
+            min="0"
+            step="0.01"
+            class="modal-underline-input"
+            required
+          >
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="pill-button pill-button--primary">Save Income</button>
+          <button id="cancel-edit-income" type="button" class="pill-button pill-button--danger-outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      id="modal-edit-limit"
+      class="modal-dialog modal-dialog--compact"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-limit-title"
+      hidden
+    >
+      <header class="modal-header">
+        <h2 id="edit-limit-title" class="modal-title">Monthly Limit</h2>
+        <div class="modal-divider" aria-hidden="true"></div>
+      </header>
+
+      <form id="edit-limit-form" class="modal-form">
+        <div class="modal-value-group">
+          <label for="limit-amount" class="modal-value-label">Limit Amount (€)</label>
+          <input
+            id="limit-amount"
+            name="limit"
+            type="number"
+            min="0"
+            step="0.01"
+            class="modal-underline-input"
+            required
+          >
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="pill-button pill-button--primary">Save Limit</button>
+          <button id="cancel-edit-limit" type="button" class="pill-button pill-button--danger-outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      id="modal-reset"
+      class="modal-dialog modal-dialog--warning"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reset-warning-heading"
+      hidden
+    >
+      <header class="modal-header">
+        <h2 id="reset-warning-heading" class="modal-title modal-title--danger">WARNING!</h2>
+        <div class="modal-divider" aria-hidden="true"></div>
+      </header>
+
+      <p class="modal-message">
+        This action will reset all values and transaction history. Are you sure you want to reset the application?
+      </p>
+
+      <div class="modal-actions">
+        <button id="confirm-reset-button" type="button" class="pill-button pill-button--danger-outline">Reset</button>
+        <button id="cancel-reset-button" type="button" class="pill-button pill-button--primary">Cancel</button>
+      </div>
+    </div>
+
+    <div
+      id="modal-welcome-income"
+      class="modal-dialog modal-dialog--welcome"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-income-heading"
+      hidden
+    >
+      <header class="modal-header">
+        <h2 id="welcome-income-heading" class="modal-title">Welcome to MoneyUP!</h2>
+        <p class="modal-subtitle">
+          How much do you earn per month? We will use this to track your balance and budgets.
+        </p>
+        <div class="modal-divider" aria-hidden="true"></div>
+      </header>
+
+      <form id="welcome-income-form" class="modal-form">
+        <div class="modal-value-group">
+          <label for="welcome-income-amount" class="modal-value-label">Monthly Income (€)</label>
+          <input
+            id="welcome-income-amount"
+            name="income"
+            type="number"
+            min="0.01"
+            step="0.01"
+            value="0.00"
+            class="modal-underline-input"
+            placeholder="0.00"
+            required
+          >
+        </div>
+
+        <div class="income-presets" aria-label="Quick income amounts">
+          <button type="button" class="income-preset-button" data-preset-income="500">500€</button>
+          <button type="button" class="income-preset-button" data-preset-income="950">950€</button>
+          <button type="button" class="income-preset-button" data-preset-income="1200">1200€</button>
+          <button type="button" class="income-preset-button" data-preset-income="1500">1500€</button>
+        </div>
+
+        <label class="welcome-checkbox">
+          <input id="welcome-auto-define" type="checkbox" checked>
+          <span>Auto-define category limits by priority (80% budgets · 20% savings)</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="pill-button pill-button--primary">Save &amp; Start</button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      id="modal-logout"
+      class="modal-dialog modal-dialog--warning"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="logout-confirm-heading"
+      hidden
+    >
+      <header class="modal-header">
+        <h2 id="logout-confirm-heading" class="modal-title">Sign Out</h2>
+        <div class="modal-divider" aria-hidden="true"></div>
+      </header>
+
+      <p class="modal-message">
+        Are you sure you want to sign out of your account?
+      </p>
+
+      <div class="modal-actions">
+        <button id="confirm-logout-button" type="button" class="pill-button pill-button--danger-outline">Sign Out</button>
+        <button id="cancel-logout-button" type="button" class="pill-button pill-button--primary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

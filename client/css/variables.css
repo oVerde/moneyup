@@ -1,0 +1,57 @@
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/satoshi/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/satoshi/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --background-color: #eff8f1;
+  --main: #2d3723;
+  --main-highlight: #a7ff47;
+  --outline: #a0cf6d;
+  --black: #0f0f0e;
+  --white: #fcfcfc;
+  --gray: #dce6dc;
+  --gray-text: #455249;
+  --muted-text: #7b8980;
+
+  --red-tag: #fbb0af;
+  --red-text: #6b080a;
+  --green-tag: #b1fbd0;
+  --green-text: #02451a;
+
+  --food: #79cc20;
+  --transport: #e2963e;
+  --health: #e5102c;
+  --home: #803ee2;
+  --leisure: #e23ea1;
+
+  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-card: 0 4px 14.1px 0 rgba(0, 0, 0, 0.15);
+  --shadow-soft: 0 2px 4px 0 rgba(0, 0, 0, 0.12);
+  --shadow-button: 0 1px 4px 0 rgba(0, 0, 0, 0.25);
+
+  --radius-card: 32px;
+  --radius-panel: 24px;
+  --radius-pill: 72px;
+  --radius-tab: 16px;
+  --radius-tag: 10.66px;
+  --radius-small: 8px;
+
+  --container-maximum-width: 1440px;
+  --header-height: 90px;
+  --gap-grid: 18px;
+  --transition-fast: 160ms ease;
+  --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
