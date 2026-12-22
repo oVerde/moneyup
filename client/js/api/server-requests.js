@@ -1,6 +1,7 @@
 import { interfaceState } from '../core/state.js';
 
-const SERVER_BASE_URL = navigator.userAgent.includes('Electron') ? 'http://localhost:3000' : '';
+const LIVE_SERVER_URL = 'http://web-dev-grupo08.dei.uc.pt:3000';
+const SERVER_BASE_URL = navigator.userAgent.includes('Electron') ? LIVE_SERVER_URL : '';
 
 async function sendServerRequest(endpointPath, httpMethod = 'GET', requestBody = null) {
   const headers = {};

@@ -1,7 +1,7 @@
 {
-  "name": "moneyup-backend",
+  "name": "moneyup-server",
   "version": "1.0.0",
-  "description": "Simple native Node.js HTTP + MongoDB backend for MoneyUP!",
+  "description": "Simple native Node.js HTTP + MongoDB server for MoneyUP!",
   "type": "module",
   "main": "server.js",
   "scripts": {
