@@ -6,7 +6,11 @@ MoneyUP! lets users register and authenticate, set their monthly income, organiz
 
 Web Development 2026 — MDM, University of Coimbra.
 
-![MoneyUP! Application Screenshot](docs/screenshot.png)
+![MoneyUP! Screenshot 1](docs/screenshot-1.png)
+
+![MoneyUP! Screenshot 2](docs/screenshot-2.png)
+
+![MoneyUP! Screenshot 3](docs/screenshot-3.png)
 
 ## Live Server
 
